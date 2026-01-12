@@ -4,12 +4,18 @@ import Checkbox from "./Checkbox";
 export default function Task({ task }: { task: TaskData }) {
   return (
     <>
-      {/* TODO: add some styling to the table rows */}
-      <td>
+      <td className="border-b border-gray-200 px-4 py-3">
         <Checkbox task_id={task.id as number} isDone={task.isDone} />
       </td>
-      {/* TODO: if task is done, add a strikethrough or gray out */}
-      <td>{task.name}</td>
+      <td
+        className={`border-b border-gray-200 px-4 py-3 text-base font-normal ${
+          task.isDone
+            ? "line-through text-gray-400"
+            : "text-gray-900"
+        }`}
+      >
+        {task.name}
+      </td>
     </>
   );
 }
