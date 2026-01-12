@@ -1,7 +1,7 @@
-import { SelectTask } from "../schema";
+import { tasks } from "../schema";
+import { db } from "../db";
+import { asc } from "drizzle-orm";
 
 export async function getTasks() {
-  // TODO: implement the getTasks function; make sure the order is static
-  // ...
-  return [] as SelectTask[];
+  return await db.select().from(tasks).orderBy(asc(tasks.id));
 }

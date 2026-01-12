@@ -1,5 +1,6 @@
 import { getTasks } from "../../../db/queries/select";
 import { updateTask } from "../../../db/queries/update";
+import { createTask } from "../../../db/queries/insert";
 
 export async function GET() {
   try {
@@ -11,13 +12,50 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  // Implement the POST endpoint
-  // Make sure you validate the incoming data and throw a 400 error if invalid
-  // ...
-  return new Response(JSON.stringify({ error: "POST not yet implemented" }), {
-    status: 500,
-    headers: { "Content-Type": "application/json" },
-  });
+  try {
+    const body = await request.json();
+    
+    // Validate incoming data
+    if (!body.name || typeof body.name !== "string" || body.name.trim().length === 0) {
+      return new Response(
+        JSON.stringify({
+          error: "Invalid task name. Name must be a non-empty string.",
+        }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+    }
+    
+    if (typeof body.isDone !== "boolean") {
+      return new Response(
+        JSON.stringify({
+          error: "Invalid isDone value. isDone must be a boolean.",
+        }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+    }
+    
+    // Create task in database
+    const result = await createTask({
+      name: body.name.trim(),
+      isDone: body.isDone,
+    });
+    
+    return new Response(JSON.stringify(result[0]), {
+      status: 201,
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (error) {
+    return new Response(JSON.stringify({ error: error }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
 }
 
 export async function PUT(request: Request) {

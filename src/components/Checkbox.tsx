@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { mutate } from "swr";
+import { updateTaskStatus } from "@/services/updateTaskStatus";
 
 export default function Checkbox({
   task_id,
@@ -14,8 +15,7 @@ export default function Checkbox({
 
   const handleClick = async () => {
     setChecked(!checked);
-    // TODO: make sure that 'isDone' is updated in the database
-    // ...
+    await updateTaskStatus(task_id, !checked);
     mutate("/api/tasks");
   };
 
